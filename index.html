@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>علوش الحسكاوي</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #10131b;
+  color: white;
+}
+header {
+  background: #171d29;
+  padding: 25px 15px;
+  text-align: center;
+  border-bottom: 2px solid #8b5cf6;
+}
+header h1 {
+  color: #b794ff;
+  margin: 5px;
+  font-size: 27px;
+}
+header p {
+  color: #bbb;
+}
+.container {
+  padding: 15px;
+}
+.search {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #555;
+  background: #202737;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+h2 {
+  color: #b794ff;
+  font-size: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.card {
+  background: #202737;
+  border: 1px solid #343d50;
+  border-radius: 13px;
+  padding: 18px 8px;
+  text-align: center;
+  cursor: pointer;
+  min-height: 105px;
+}
+.card:active {
+  background: #483477;
+}
+.card .emoji {
+  font-size: 29px;
+}
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+.card p {
+  font-size: 12px;
+  color: #aaa;
+}
+#details {
+  display: none;
+  background: #202737;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+  line-height: 2;
+}
+button {
+  background: #8656d9;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 16px;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #999;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>علوش الحسكاوي</h1>
+  <p>دليلك للأدوات والشروحات الرقمية</p>
+</header>
+
+<div class="container">
+
+<input class="search" id="search"
+placeholder="ابحث عن أداة..."
+oninput="filterTools()">
+
+<h2>📱 مجال الواتساب</h2>
+<div class="grid">
+  <div class="card" onclick="show('حماية حساب واتساب','استخدم التحقق بخطوتين، ولا تشارك رمز التسجيل مع أي شخص.')"><div class="emoji">🛡️</div><h3>حماية الحساب</h3></div>
+  <div class="card" onclick="show('الخصوصية','راجع إعدادات آخر ظهور وصورة الملف الشخصي والحالة وحدد من يستطيع رؤيتها.')"><div class="emoji">🔒</div><h3>الخصوصية</h3></div>
+  <div class="card" onclick="show('الأجهزة المرتبطة','افتح الأجهزة المرتبطة وتحقق من الأجهزة التي تستخدم حسابك وسجل خروج أي جهاز لا تعرفه.')"><div class="emoji">💻</div><h3>الأجهزة المرتبطة</h3></div>
+  <div class="card" onclick="show('النسخ الاحتياطي','تعرف على طريقة حفظ نسخة احتياطية لمحادثاتك واستعادتها.')"><div class="emoji">💾</div><h3>النسخ الاحتياطي</h3></div>
+  <div class="card" onclick="show('استرجاع الحساب','استخدم رقم هاتفك المسجل واتبع خطوات التحقق الرسمية لاستعادة الحساب.')"><div class="emoji">🔑</div><h3>استرجاع الحساب</h3></div>
+</div>
+
+<h2>📸 مجال الانستجرام</h2>
+<div class="grid">
+  <div class="card" onclick="show('حماية إنستجرام','فعّل المصادقة الثنائية واختر كلمة مرور قوية.')"><div class="emoji">🛡️</div><h3>حماية الحساب</h3></div>
+  <div class="card" onclick="show('خصوصية إنستجرام','يمكنك جعل حسابك خاصاً والتحكم بمن يرى منشوراتك.')"><div class="emoji">🔐</div><h3>الخصوصية</h3></div>
+  <div class="card" onclick="show('استرجاع الحساب','استخدم مركز مساعدة إنستجرام الرسمي لاستعادة حسابك.')"><div class="emoji">♻️</div><h3>استرجاع الحساب</h3></div>
+  <div class="card" onclick="show('الرسائل','تعرف على التحكم بطلبات الرسائل والإبلاغ عن الرسائل المزعجة.')"><div class="emoji">💬</div><h3>إعدادات الرسائل</h3></div>
+  <div class="card" onclick="show('الأمان','راجع نشاط تسجيل الدخول والتطبيقات المتصلة بحسابك.')"><div class="emoji">🔍</div><h3>فحص الأمان</h3></div>
+</div>
+
+<h2>📘 مجال الفيسبوك</h2>
+<div class="grid">
+  <div class="card" onclick="show('حماية فيسبوك','فعّل المصادقة الثنائية وراجع جلسات تسجيل الدخول.')"><div class="emoji">🛡️</div><h3>حماية الحساب</h3></div>
+  <div class="card" onclick="show('خصوصية فيسبوك','تحكم بمن يرى منشوراتك ومعلوماتك الشخصية.')"><div class="emoji">🔒</div><h3>الخصوصية</h3></div>
+  <div class="card" onclick="show('استرجاع الحساب','اتبع خطوات الاسترداد الرسمية من فيسبوك.')"><div class="emoji">🔑</div><h3>استرجاع الحساب</h3></div>
+  <div class="card" onclick="show('قفل الملف الشخصي','تعرف على خيارات حماية ملفك الشخصي إذا كانت متاحة في بلدك.')"><div class="emoji">👤</div><h3>قفل الملف الشخصي</h3></div>
+  <div class="card" onclick="show('إعدادات الأصدقاء','راجع طلبات الصداقة وقائمة الأشخاص الذين يمكنهم التواصل معك.')"><div class="emoji">👥</div><h3>إدارة الأصدقاء</h3></div>
+</div>
+
+<h2>🔐 مجال الأمن السيبراني</h2>
+<div class="grid">
+  <div class="card" onclick="show('كلمات المرور','استخدم كلمات مرور طويلة ومختلفة لكل حساب.')"><div class="emoji">🔑</div><h3>كلمات المرور</h3></div>
+  <div class="card" onclick="show('الروابط المشبوهة','لا تفتح الروابط المجهولة ولا تدخل بياناتك في مواقع غير موثوقة.')"><div class="emoji">⚠️</div><h3>فحص الروابط</h3></div>
+  <div class="card" onclick="show('التصيد الإلكتروني','تعرف على رسائل الاحتيال التي تحاول سرقة بياناتك.')"><div class="emoji">🎣</div><h3>التصيد الإلكتروني</h3></div>
+  <div class="card" onclick="show('حماية الهاتف','حدّث نظام هاتفك وحمّل التطبيقات من مصادر موثوقة.')"><div class="emoji">📱</div><h3>حماية الهاتف</h3></div>
+  <div class="card" onclick="show('شبكات الواي فاي','تجنب إدخال بيانات حساسة عبر شبكات عامة غير موثوقة.')"><div class="emoji">📶</div><h3>أمان الشبكات</h3></div>
+</div>
+
+<h2>⚙️ أدوات الهاتف</h2>
+<div class="grid">
+  <div class="card" onclick="show('تنظيف التخزين','راجع الملفات الكبيرة والتطبيقات غير المستخدمة قبل حذف أي شيء.')"><div class="emoji">🧹</div><h3>تنظيف التخزين</h3></div>
+  <div class="card" onclick="show('إدارة التطبيقات','راجع أذونات التطبيقات واحذف التطبيقات التي لا تحتاجها.')"><div class="emoji">📦</div><h3>إدارة التطبيقات</h3></div>
+  <div class="card" onclick="show('مشكلة التطبيق ليس مثبتاً','تحقق من توافق التطبيق مع إصدار أندرويد ومساحة التخزين ومصدر ملف APK.')"><div class="emoji">📲</div><h3>حل مشكلة التثبيت</h3></div>
+  <div class="card" onclick="show('توفير البطارية','قلل سطوع الشاشة وراجع التطبيقات التي تستهلك البطارية.')"><div class="emoji">🔋</div><h3>توفير البطارية</h3></div>
+  <div class="card" onclick="show('النسخ الاحتياطي للهاتف','احتفظ بنسخة من ملفاتك المهمة في مكان آمن.')"><div class="emoji">💾</div><h3>نسخ الملفات</h3></div>
+</div>
+
+<div id="details">
+  <h2 id="detailTitle"></h2>
+  <p id="detailText"></p>
+  <button onclick="closeDetails()">رجوع</button>
+</div>
+
+</div>
+
+<footer>
+  علوش الحسكاوي © 2026
+  <br>
+  جميع الحقوق محفوظة
+</footer>
+
+<script>
+function show(title, text) {
+  document.getElementById("detailTitle").innerText = title;
+  document.getElementById("detailText").innerText = text;
+  document.getElementById("details").style.display = "block";
+  document.getElementById("details").scrollIntoView({behavior:"smooth"});
+}
+
+function closeDetails() {
+  document.getElementById("details").style.display = "none";
+}
+
+function filterTools() {
+  let value = document.getElementById("search").value.trim().toLowerCase();
+  document.querySelectorAll(".card").forEach(card => {
+    card.style.display = card.innerText.toLowerCase().includes(value) ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>

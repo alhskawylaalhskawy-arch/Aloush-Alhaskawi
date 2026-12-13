@@ -1,0 +1,15 @@
+
+{
+  "id": "./",
+  "name": "علوش الحسكاوي",
+  "short_name": "علوش",
+  "description": "تطبيق علوش الحسكاوي للأدوات والشروحات الرقمية",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10131b",
+  "theme_color": "#171d29"
+}
